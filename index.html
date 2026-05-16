@@ -1,0 +1,1398 @@
+<!doctype html>
+<html>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Mono:wght@400;500&family=Crimson+Pro:ital,wght@0,400;1,400;1,600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      :root {
+        --forest: #1a3a2a;
+        --forest-mid: #2d5c3f;
+        --forest-light: #3d7a53;
+        --bark: #8b5e3c;
+        --amber: #c8860a;
+        --amber-light: #e8a820;
+        --cream: #f5f0e8;
+        --cream-dark: #e8dfc8;
+        --straw: #d4b896;
+        --text-dark: #1a1208;
+        --text-mid: #3d2e1a;
+      }
+      body {
+        background: var(--cream);
+        font-family: "Crimson Pro", serif;
+        color: var(--text-dark);
+        overflow-x: hidden;
+      }
+
+      /* NAV */
+      nav {
+        background: var(--forest);
+        padding: 12px 32px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        border-bottom: 3px solid var(--amber);
+        position: sticky;
+        top: 0;
+        z-index: 50;
+      }
+      .nav-logo {
+        font-family: "Playfair Display", serif;
+        font-size: 20px;
+        font-weight: 900;
+        color: var(--cream);
+      }
+      .nav-logo em {
+        color: var(--amber-light);
+        font-style: italic;
+      }
+      .nav-links {
+        display: flex;
+        gap: 24px;
+        list-style: none;
+      }
+      .nav-links a {
+        color: var(--straw);
+        text-decoration: none;
+        font-family: "DM Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        transition: color 0.2s;
+      }
+      .nav-links a:hover {
+        color: var(--amber-light);
+      }
+      .nav-cta {
+        background: var(--amber);
+        color: var(--forest) !important;
+        padding: 7px 16px;
+      }
+
+      /* HERO */
+      .hero {
+        background: var(--forest);
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        min-height: 460px;
+        position: relative;
+        overflow: hidden;
+      }
+      .hero-bg {
+        position: absolute;
+        inset: 0;
+        opacity: 0.04;
+        background-image: repeating-linear-gradient(
+          45deg,
+          var(--cream) 0,
+          var(--cream) 1px,
+          transparent 1px,
+          transparent 36px
+        );
+      }
+      .hero-left {
+        padding: 64px 48px 64px 48px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        position: relative;
+        z-index: 1;
+      }
+      .hero-eyebrow {
+        font-family: "DM Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--amber);
+        margin-bottom: 16px;
+        display: flex;
+        align-items: center;
+        gap: 10px;
+      }
+      .hero-eyebrow::before {
+        content: "";
+        display: block;
+        width: 24px;
+        height: 2px;
+        background: var(--amber);
+      }
+      .hero-headline {
+        font-family: "Playfair Display", serif;
+        font-size: 52px;
+        font-weight: 900;
+        color: var(--cream);
+        line-height: 1.05;
+        margin-bottom: 6px;
+      }
+      .hero-headline em {
+        color: var(--amber-light);
+        font-style: italic;
+        display: block;
+      }
+      .hero-sub {
+        font-family: "Crimson Pro", serif;
+        font-size: 18px;
+        color: var(--straw);
+        line-height: 1.6;
+        margin: 18px 0 28px;
+        max-width: 400px;
+        font-style: italic;
+      }
+      .hero-actions {
+        display: flex;
+        gap: 14px;
+        align-items: center;
+        flex-wrap: wrap;
+      }
+      .btn-primary {
+        background: var(--amber);
+        color: var(--forest);
+        padding: 12px 28px;
+        font-family: "DM Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        border: none;
+        cursor: pointer;
+        font-weight: 500;
+        text-decoration: none;
+        display: inline-block;
+        transition:
+          background 0.2s,
+          transform 0.1s;
+      }
+      .btn-primary:hover {
+        background: var(--amber-light);
+        transform: translateY(-1px);
+      }
+      .btn-ghost {
+        color: var(--straw);
+        font-family: "DM Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        text-decoration: none;
+        border-bottom: 1px solid var(--forest-light);
+        padding-bottom: 2px;
+        transition: color 0.2s;
+      }
+      .btn-ghost:hover {
+        color: var(--cream);
+      }
+
+      .hero-right {
+        background: var(--forest-mid);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 48px 32px;
+        position: relative;
+        z-index: 1;
+        border-left: 2px solid var(--forest-light);
+      }
+      .bottle-label {
+        background: var(--cream);
+        width: clamp(240px, 72%, 360px);
+        padding: 44px 38px;
+        border: 3px solid var(--bark);
+        text-align: center;
+        position: relative;
+        box-shadow: 5px 5px 0 rgba(0, 0, 0, 0.3);
+        transition:
+          transform 0.3s,
+          box-shadow 0.3s;
+        cursor: pointer;
+      }
+      .bottle-label:hover {
+        transform: translateY(-4px) rotate(1deg);
+        box-shadow: 8px 10px 0 rgba(0, 0, 0, 0.25);
+      }
+      .bottle-label::before {
+        content: "";
+        position: absolute;
+        inset: 6px;
+        border: 1px solid var(--bark);
+        pointer-events: none;
+      }
+      .label-brand {
+        font-family: "Playfair Display", serif;
+        font-size: 44px;
+        font-weight: 900;
+        color: var(--forest);
+        line-height: 1;
+      }
+      .label-brand em {
+        color: var(--amber);
+        font-style: italic;
+      }
+      .label-product {
+        font-family: "DM Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 0.2em;
+        text-transform: uppercase;
+        color: var(--text-mid);
+        margin: 10px 0;
+      }
+      .label-leaf {
+        font-size: 64px;
+        margin: 18px 0;
+      }
+      .label-tagline {
+        font-family: "Crimson Pro", serif;
+        font-size: 16px;
+        font-style: italic;
+        color: var(--bark);
+        line-height: 1.5;
+        margin-top: 14px;
+      }
+      .label-stamp {
+        display: inline-block;
+        border: 2px solid var(--forest);
+        padding: 4px 14px;
+        font-family: "DM Mono", monospace;
+        font-size: 10px;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        transform: rotate(1.5deg);
+        color: var(--forest);
+        margin-top: 18px;
+      }
+      .side-badge {
+        position: absolute;
+        background: var(--amber);
+        color: var(--forest);
+        font-family: "DM Mono", monospace;
+        font-size: 8px;
+        font-weight: 500;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        padding: 5px 10px;
+        white-space: nowrap;
+      }
+      .badge-1 {
+        top: 20px;
+        right: 16px;
+        transform: rotate(3deg);
+      }
+      .badge-2 {
+        bottom: 24px;
+        left: 10px;
+        transform: rotate(-4deg);
+        background: var(--forest);
+        color: var(--cream);
+      }
+
+      /* PRODUCTS */
+      .products {
+        padding: 72px 48px;
+        background: var(--cream);
+      }
+      .section-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-end;
+        margin-bottom: 40px;
+      }
+      .section-title {
+        font-family: "Playfair Display", serif;
+        font-size: 36px;
+        font-weight: 900;
+        color: var(--forest);
+        line-height: 1.1;
+      }
+      .section-title em {
+        font-style: italic;
+        color: var(--amber);
+      }
+      .section-sub {
+        font-family: "Crimson Pro", serif;
+        font-size: 15px;
+        font-style: italic;
+        color: var(--bark);
+        max-width: 220px;
+        text-align: right;
+        line-height: 1.5;
+      }
+      .product-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2px;
+        background: var(--bark);
+      }
+      .product-card {
+        background: var(--cream);
+        padding: 32px 28px;
+        position: relative;
+        cursor: pointer;
+        transition: background 0.2s;
+      }
+      .product-card:hover {
+        background: var(--cream-dark);
+      }
+      .product-number {
+        font-family: "DM Mono", monospace;
+        font-size: 10px;
+        color: var(--straw);
+        letter-spacing: 0.1em;
+        margin-bottom: 14px;
+      }
+      .product-name {
+        font-family: "Playfair Display", serif;
+        font-size: 20px;
+        font-weight: 700;
+        color: var(--forest);
+        margin-bottom: 6px;
+        line-height: 1.2;
+      }
+      .product-desc {
+        font-family: "Crimson Pro", serif;
+        font-size: 14px;
+        font-style: italic;
+        color: var(--text-mid);
+        line-height: 1.6;
+        margin-bottom: 14px;
+      }
+      .product-claim {
+        font-family: "DM Mono", monospace;
+        font-size: 9px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--forest-light);
+        margin-bottom: 18px;
+      }
+      .product-footer {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        padding-top: 16px;
+        border-top: 1px solid var(--cream-dark);
+      }
+      .product-price {
+        font-family: "Playfair Display", serif;
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--forest);
+      }
+      .product-price span {
+        font-family: "DM Mono", monospace;
+        font-size: 10px;
+        color: var(--bark);
+        font-weight: 400;
+        margin-left: 3px;
+      }
+      .add-btn {
+        background: var(--forest);
+        color: var(--cream);
+        border: none;
+        padding: 8px 16px;
+        font-family: "DM Mono", monospace;
+        font-size: 9px;
+        letter-spacing: 0.1em;
+        text-transform: uppercase;
+        cursor: pointer;
+        transition:
+          background 0.2s,
+          transform 0.1s;
+      }
+      .add-btn:hover {
+        background: var(--amber);
+        color: var(--forest);
+      }
+      .add-btn:active {
+        transform: scale(0.95);
+      }
+      .featured-tag {
+        position: absolute;
+        top: 0;
+        right: 0;
+        background: var(--forest);
+        color: var(--amber-light);
+        font-family: "DM Mono", monospace;
+        font-size: 8px;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        padding: 5px 12px;
+      }
+
+      /* TOAST */
+      .toast {
+        position: fixed;
+        bottom: 32px;
+        left: 50%;
+        transform: translateX(-50%) translateY(80px);
+        background: var(--forest);
+        color: var(--cream);
+        font-family: "DM Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 0.1em;
+        padding: 14px 28px;
+        z-index: 999;
+        opacity: 0;
+        transition:
+          opacity 0.3s,
+          transform 0.3s;
+        pointer-events: none;
+        border-bottom: 3px solid var(--amber);
+        white-space: nowrap;
+      }
+      .toast.show {
+        opacity: 1;
+        transform: translateX(-50%) translateY(0);
+      }
+
+      /* TESTIMONIALS */
+      .testimonials {
+        background: var(--forest);
+        padding: 72px 48px;
+      }
+      .testimonials .section-title {
+        color: var(--cream);
+      }
+      .testimonials .section-title em {
+        color: var(--amber-light);
+      }
+      .testi-grid {
+        display: grid;
+        grid-template-columns: repeat(3, 1fr);
+        gap: 2px;
+        background: var(--forest-mid);
+        margin-top: 40px;
+      }
+      .testi-card {
+        background: var(--forest);
+        padding: 32px 28px;
+        transition: background 0.2s;
+      }
+      .testi-card:hover {
+        background: var(--forest-mid);
+      }
+      .testi-quote {
+        font-family: "Crimson Pro", serif;
+        font-size: 16px;
+        font-style: italic;
+        color: var(--straw);
+        line-height: 1.7;
+        margin-bottom: 18px;
+      }
+      .testi-quote::before {
+        content: "\201C";
+        font-size: 40px;
+        color: var(--amber);
+        font-family: "Playfair Display", serif;
+        line-height: 0;
+        vertical-align: -14px;
+        margin-right: 3px;
+      }
+      .testi-author {
+        font-family: "DM Mono", monospace;
+        font-size: 9px;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        color: var(--amber);
+      }
+      .testi-location {
+        font-family: "DM Mono", monospace;
+        font-size: 9px;
+        letter-spacing: 0.1em;
+        color: var(--forest-light);
+        margin-top: 3px;
+      }
+
+      /* PROCESS */
+      .process {
+        padding: 72px 48px;
+        background: var(--cream-dark);
+      }
+      .process-steps {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0;
+        margin-top: 40px;
+        position: relative;
+      }
+      .process-steps::after {
+        content: "";
+        position: absolute;
+        top: 26px;
+        left: 12.5%;
+        width: 75%;
+        height: 2px;
+        background: var(--straw);
+        z-index: 0;
+      }
+      .step {
+        text-align: center;
+        padding: 0 16px;
+        position: relative;
+        z-index: 1;
+      }
+      .step-num {
+        width: 52px;
+        height: 52px;
+        background: var(--forest);
+        color: var(--amber-light);
+        font-family: "Playfair Display", serif;
+        font-size: 20px;
+        font-weight: 700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        margin: 0 auto 16px;
+        transition:
+          background 0.2s,
+          transform 0.2s;
+      }
+      .step:hover .step-num {
+        background: var(--amber);
+        color: var(--forest);
+        transform: scale(1.1);
+      }
+      .step-title {
+        font-family: "Playfair Display", serif;
+        font-size: 15px;
+        font-weight: 700;
+        color: var(--forest);
+        margin-bottom: 6px;
+      }
+      .step-desc {
+        font-family: "Crimson Pro", serif;
+        font-size: 13px;
+        font-style: italic;
+        color: var(--bark);
+        line-height: 1.5;
+      }
+
+      /* FAQ */
+      .faq {
+        padding: 72px 48px;
+        background: var(--cream);
+      }
+      .faq-list {
+        margin-top: 40px;
+        border-top: 2px solid var(--bark);
+      }
+      .faq-item {
+        border-bottom: 1px solid var(--cream-dark);
+        overflow: hidden;
+      }
+      .faq-q {
+        width: 100%;
+        background: none;
+        border: none;
+        padding: 20px 0;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        cursor: pointer;
+        text-align: left;
+        gap: 16px;
+      }
+      .faq-q-text {
+        font-family: "Playfair Display", serif;
+        font-size: 18px;
+        font-weight: 700;
+        color: var(--forest);
+      }
+      .faq-icon {
+        font-family: "DM Mono", monospace;
+        font-size: 22px;
+        color: var(--amber);
+        transition: transform 0.3s;
+        flex-shrink: 0;
+        line-height: 1;
+      }
+      .faq-item.open .faq-icon {
+        transform: rotate(45deg);
+      }
+      .faq-a {
+        max-height: 0;
+        overflow: hidden;
+        transition: max-height 0.4s ease;
+      }
+      .faq-a-inner {
+        font-family: "Crimson Pro", serif;
+        font-size: 16px;
+        font-style: italic;
+        color: var(--text-mid);
+        line-height: 1.7;
+        padding: 0 0 20px;
+      }
+
+      /* CTA */
+      .cta-band {
+        background: var(--amber);
+        padding: 72px 48px;
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 40px;
+        align-items: center;
+      }
+      .cta-title {
+        font-family: "Playfair Display", serif;
+        font-size: 40px;
+        font-weight: 900;
+        color: var(--forest);
+        line-height: 1.05;
+      }
+      .cta-title em {
+        font-style: italic;
+      }
+      .cta-sub {
+        font-family: "Crimson Pro", serif;
+        font-size: 16px;
+        font-style: italic;
+        color: var(--forest-mid);
+        margin-top: 10px;
+      }
+      .btn-dark {
+        background: var(--forest);
+        color: var(--cream);
+        padding: 16px 36px;
+        font-family: "DM Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        border: none;
+        cursor: pointer;
+        font-weight: 500;
+        white-space: nowrap;
+        transition:
+          background 0.2s,
+          transform 0.1s;
+      }
+      .btn-dark:hover {
+        background: var(--bark);
+        transform: translateY(-1px);
+      }
+
+      /* FOOTER */
+      footer {
+        background: var(--text-dark);
+        padding: 28px 40px;
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+      }
+      .footer-logo {
+        font-family: "Playfair Display", serif;
+        font-size: 16px;
+        font-weight: 900;
+        color: var(--cream);
+      }
+      .footer-logo em {
+        color: var(--amber);
+        font-style: italic;
+      }
+      .footer-text {
+        font-family: "DM Mono", monospace;
+        font-size: 9px;
+        letter-spacing: 0.1em;
+        color: var(--straw);
+        text-align: center;
+      }
+      .footer-stamp {
+        display: inline-block;
+        border: 2px solid var(--amber);
+        padding: 2px 8px;
+        font-family: "DM Mono", monospace;
+        font-size: 9px;
+        letter-spacing: 0.15em;
+        text-transform: uppercase;
+        transform: rotate(1deg);
+        color: var(--amber);
+      }
+      .disclaimer {
+        font-family: "DM Mono", monospace;
+        font-size: 8px;
+        letter-spacing: 0.08em;
+        color: #555;
+        text-align: center;
+        padding: 12px 40px;
+        background: var(--text-dark);
+        border-top: 1px solid #2a2a2a;
+      }
+
+      /* HIT ME UP */
+      .hitme {
+        background: var(--cream-dark);
+        padding: 96px 48px;
+        text-align: center;
+        position: relative;
+        overflow: hidden;
+        border-top: 3px solid var(--bark);
+        border-bottom: 3px solid var(--bark);
+      }
+      .hitme::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        opacity: 0.035;
+        background-image: repeating-linear-gradient(
+          -45deg,
+          var(--forest) 0,
+          var(--forest) 1px,
+          transparent 1px,
+          transparent 28px
+        );
+        pointer-events: none;
+      }
+      .hitme-inner {
+        position: relative;
+        z-index: 1;
+        max-width: 600px;
+        margin: 0 auto;
+      }
+      .hitme-ornament {
+        font-family: "Playfair Display", serif;
+        font-size: 22px;
+        color: var(--amber);
+        letter-spacing: 20px;
+        margin-bottom: 28px;
+        opacity: 0.75;
+      }
+      .hitme-heading {
+        font-family: "Playfair Display", serif;
+        font-size: 58px;
+        font-weight: 900;
+        color: var(--forest);
+        line-height: 1.0;
+        margin-bottom: 16px;
+      }
+      .hitme-heading em {
+        color: var(--amber);
+        font-style: italic;
+        display: block;
+      }
+      .hitme-sub {
+        font-family: "Crimson Pro", serif;
+        font-size: 18px;
+        font-style: italic;
+        color: var(--bark);
+        line-height: 1.2;
+        margin-bottom: 44px;
+      }
+      .hitme-btn {
+        display: inline-block;
+        background: var(--forest);
+        color: var(--cream);
+        border: none;
+        padding: 15px 40px;
+        font-family: "DM Mono", monospace;
+        font-size: 11px;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        cursor: pointer;
+        font-weight: 500;
+        transition: background 0.2s, transform 0.15s, color 0.2s;
+        margin-bottom: 20px;
+      }
+      .hitme-btn:hover:not(:disabled) {
+        background: var(--amber);
+        color: var(--forest);
+        transform: translateY(-2px);
+      }
+      .hitme-btn:disabled {
+        background: var(--forest-light);
+        color: var(--cream);
+        cursor: default;
+        transform: none;
+      }
+      .hitme-revealed {
+        font-family: "DM Mono", monospace;
+        font-size: 15px;
+        letter-spacing: 0.06em;
+        color: var(--forest);
+        max-height: 0;
+        overflow: hidden;
+        opacity: 0;
+        transition: max-height 0.4s ease, opacity 0.35s ease;
+        margin-bottom: 12px;
+      }
+      .hitme-revealed.show {
+        max-height: 50px;
+        opacity: 1;
+      }
+      .hitme-note {
+        font-family: "DM Mono", monospace;
+        font-size: 9px;
+        letter-spacing: 0.12em;
+        text-transform: uppercase;
+        color: var(--straw);
+        margin-top: 8px;
+      }
+
+      /* SCROLL REVEAL */
+      .reveal {
+        opacity: 0;
+        transform: translateY(28px);
+        transition:
+          opacity 0.6s ease,
+          transform 0.6s ease;
+      }
+      .reveal.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      /* ANIMATIONS */
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(16px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      .hero-left > * {
+        animation: fadeInUp 0.5s ease both;
+      }
+      .hero-eyebrow {
+        animation-delay: 0.1s;
+      }
+      .hero-headline {
+        animation-delay: 0.2s;
+      }
+      .hero-sub {
+        animation-delay: 0.3s;
+      }
+      .hero-actions {
+        animation-delay: 0.4s;
+      }
+
+      /* MOBILE */
+      @media (max-width: 768px) {
+        nav {
+          padding: 12px 20px;
+        }
+        .nav-links li:not(:last-child) {
+          display: none;
+        }
+
+        .hero {
+          min-height: auto;
+        }
+        .hero-left {
+          padding: 28px 12px 28px 20px;
+        }
+        .hero-eyebrow {
+          font-size: 9px;
+          margin-bottom: 10px;
+        }
+        .hero-headline {
+          font-size: 26px;
+        }
+        .hero-sub {
+          font-size: 13px;
+          margin: 10px 0 18px;
+        }
+        .btn-primary {
+          font-size: 10px;
+          padding: 10px 14px;
+        }
+        .btn-ghost {
+          display: none;
+        }
+
+        .hero-right {
+          border-left: 1px solid var(--forest-light);
+          border-top: none;
+          padding: 20px 10px;
+        }
+        .bottle-label {
+          width: 120px;
+          padding: 12px 10px;
+        }
+        .label-brand {
+          font-size: 14px;
+        }
+        .label-leaf {
+          font-size: 20px;
+          margin: 4px 0;
+        }
+        .label-tagline {
+          font-size: 9px;
+        }
+        .label-stamp {
+          font-size: 7px;
+          margin-top: 6px;
+        }
+        .badge-1 {
+          top: 8px;
+          right: 6px;
+          font-size: 7px;
+          padding: 3px 6px;
+        }
+        .badge-2 {
+          bottom: 8px;
+          left: 4px;
+          font-size: 7px;
+          padding: 3px 6px;
+        }
+
+        .products {
+          padding: 40px 20px;
+        }
+        .section-header {
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 8px;
+        }
+        .section-sub {
+          text-align: left;
+          max-width: 100%;
+        }
+        .product-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .testimonials {
+          padding: 40px 20px;
+        }
+        .testi-grid {
+          grid-template-columns: 1fr;
+          margin-top: 24px;
+        }
+
+        .process {
+          padding: 40px 20px;
+        }
+        .process-steps {
+          grid-template-columns: 1fr 1fr;
+          gap: 24px;
+        }
+        .process-steps::after {
+          display: none;
+        }
+        .step {
+          padding: 0 8px;
+        }
+
+        .faq {
+          padding: 40px 20px;
+        }
+        .faq-q-text {
+          font-size: 15px;
+        }
+
+        .cta-band {
+          grid-template-columns: 1fr;
+          gap: 20px;
+          padding: 40px 20px;
+          text-align: center;
+        }
+        .cta-title {
+          font-size: 30px;
+        }
+        .btn-dark {
+          width: 100%;
+        }
+
+        .hitme {
+          padding: 56px 20px;
+        }
+        .hitme-heading {
+          font-size: 34px;
+        }
+        .hitme-sub {
+          font-size: 16px;
+          margin-bottom: 32px;
+        }
+        .hitme-revealed {
+          font-size: 12px;
+          word-break: break-all;
+        }
+
+        footer {
+          flex-direction: column;
+          gap: 16px;
+          text-align: center;
+          padding: 24px 20px;
+        }
+        .disclaimer {
+          padding: 12px 20px;
+        }
+      }
+
+      @media (max-width: 400px) {
+        .hero {
+          grid-template-columns: 3fr 2fr;
+        }
+        .hero-headline {
+          font-size: 21px;
+        }
+        .process-steps {
+          grid-template-columns: 1fr;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="toast" id="toast"></div>
+
+    <nav>
+      <div class="nav-logo">Agbo<em>Express</em></div>
+      <ul class="nav-links">
+        <li><a href="#">Menu</a></li>
+        <li><a href="#">Our Roots</a></li>
+        <li><a href="#">Delivery</a></li>
+        <li><a href="#" class="nav-cta">Order Now</a></li>
+      </ul>
+    </nav>
+
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="hero-left">
+        <div class="hero-eyebrow">Est. 1987 · Cold-Pressed · Lagos</div>
+        <h1 class="hero-headline">
+          Your ancestors
+          <em>trusted the process.</em>
+        </h1>
+        <p class="hero-sub">
+          Premium bitter leaf concoctions, cold-pressed from wild-harvested
+          roots. Same-day delivery. No questions asked.
+        </p>
+        <div class="hero-actions">
+          <a href="#" class="btn-primary">Order Your Bundle →</a>
+          <a href="#" class="btn-ghost">View the Menu</a>
+        </div>
+      </div>
+      <div class="hero-right">
+        <div class="side-badge badge-1">Same-Day</div>
+        <div class="side-badge badge-2">Cold-Pressed</div>
+        <div class="bottle-label">
+          <div class="label-brand">Agbo<em>Express</em></div>
+          <div class="label-product">Premium Bitter Leaf Tonic</div>
+          <div class="label-leaf">🌿</div>
+          <div class="label-tagline">
+            Wild-harvested. Cold-pressed.<br />Certified by Mama herself.
+          </div>
+          <div class="label-stamp">Est. 1987</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="products">
+      <div class="section-header reveal">
+        <h2 class="section-title">Our <em>Concoctions</em></h2>
+        <p class="section-sub">
+          Each blend prepared fresh. We do not stock yesterday's medicine.
+        </p>
+      </div>
+      <div class="product-grid">
+        <div class="product-card reveal">
+          <div class="featured-tag">Bestseller</div>
+          <div class="product-number">001</div>
+          <h3 class="product-name">Classic Bitter Leaf</h3>
+          <p class="product-desc">
+            The one your grandmother swore by. Earthy, sharp, and completely
+            uncompromising.
+          </p>
+          <div class="product-claim">For: General Wellness · Liver Support</div>
+          <div class="product-footer">
+            <div class="product-price">₦3,500 <span>/ bottle</span></div>
+            <button class="add-btn" onclick="addToOrder('Classic Bitter Leaf')">
+              Add to Order
+            </button>
+          </div>
+        </div>
+        <div class="product-card reveal">
+          <div class="product-number">002</div>
+          <h3 class="product-name">Neem & Ginger Blast</h3>
+          <p class="product-desc">
+            A deeply persuasive blend. Recommended for those who have "been
+            feeling somehow."
+          </p>
+          <div class="product-claim">For: Immunity · Seasonal Recovery</div>
+          <div class="product-footer">
+            <div class="product-price">₦4,200 <span>/ bottle</span></div>
+            <button class="add-btn" onclick="addToOrder('Neem & Ginger Blast')">
+              Add to Order
+            </button>
+          </div>
+        </div>
+        <div class="product-card reveal">
+          <div class="product-number">003</div>
+          <h3 class="product-name">Oje Ìgbàlódé</h3>
+          <p class="product-desc">
+            Modern problems, ancient solutions. Still tastes exactly like
+            suffering.
+          </p>
+          <div class="product-claim">For: Detox · Clarity · Energy</div>
+          <div class="product-footer">
+            <div class="product-price">₦5,800 <span>/ bottle</span></div>
+            <button class="add-btn" onclick="addToOrder('Oje Ìgbàlódé')">
+              Add to Order
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="testimonials">
+      <div class="section-header reveal">
+        <h2 class="section-title">
+          They <em>doubted.</em><br />They drank. They returned.
+        </h2>
+      </div>
+      <div class="testi-grid">
+        <div class="testi-card reveal">
+          <p class="testi-quote">
+            I told my doctor. He asked me where he could order. That was all the
+            validation I needed.
+          </p>
+          <div class="testi-author">Chidinma A.</div>
+          <div class="testi-location">Lekki Phase 1 · Verified Customer</div>
+        </div>
+        <div class="testi-card reveal">
+          <p class="testi-quote">
+            Two bottles of the Neem Blast and I woke up early on a Saturday.
+            Voluntarily.
+          </p>
+          <div class="testi-author">Emeka O.</div>
+          <div class="testi-location">Surulere · Verified Customer</div>
+        </div>
+        <div class="testi-card reveal">
+          <p class="testi-quote">
+            My mother-in-law uses it. That alone should tell you everything
+            about this product.
+          </p>
+          <div class="testi-author">Fatima B.</div>
+          <div class="testi-location">Ikeja · Verified Customer</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="process">
+      <div class="section-header reveal">
+        <h2 class="section-title">From Forest<br />to <em>Your Door</em></h2>
+        <p class="section-sub">
+          We take the herbs seriously so you don't have to think about it.
+        </p>
+      </div>
+      <div class="process-steps">
+        <div class="step reveal">
+          <div class="step-num">I</div>
+          <div class="step-title">Wild Harvest</div>
+          <p class="step-desc">
+            Sourced from trusted herbalists in Ogun, Ekiti & Edo. Not the
+            roadside kind.
+          </p>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">II</div>
+          <div class="step-title">Cold Press</div>
+          <p class="step-desc">
+            No heat. No shortcuts. The nutrients stay. The bitterness
+            intensifies. You are welcome.
+          </p>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">III</div>
+          <div class="step-title">Quality Check</div>
+          <p class="step-desc">
+            Tasted and approved by Mama Agbo herself. She has never been wrong.
+          </p>
+        </div>
+        <div class="step reveal">
+          <div class="step-num">IV</div>
+          <div class="step-title">Same-Day Delivery</div>
+          <p class="step-desc">
+            Dispatched fresh within Lagos. Arrive at your door still bitter.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq">
+      <div class="section-header reveal">
+        <h2 class="section-title">
+          Questions <em>Mama Agbo</em><br />has heard before
+        </h2>
+      </div>
+      <div class="faq-list reveal">
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span class="faq-q-text"
+              >Is this actual agbo or just a rebrand of zobo?</span
+            >
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">
+            <div class="faq-a-inner">
+              This is real agbo. Bitter leaf, neem, roots, and bark —
+              cold-pressed, not boiled. Zobo is a fine drink. This is medicine.
+              The difference is in the face you make after drinking it.
+            </div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span class="faq-q-text">How fast is same-day delivery?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">
+            <div class="faq-a-inner">
+              Orders placed before 1pm are delivered same day within Lagos
+              Island and Mainland. Orders after 1pm ship the next morning. We do
+              not promise what we cannot deliver. Unlike other people.
+            </div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span class="faq-q-text">Can I mix the blends?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">
+            <div class="faq-a-inner">
+              You may mix them. We advise you do not mix them in your first
+              week. Your body needs to negotiate with one blend at a time. Mama
+              Agbo's words, not ours.
+            </div>
+          </div>
+        </div>
+        <div class="faq-item">
+          <button class="faq-q" onclick="toggleFaq(this)">
+            <span class="faq-q-text">Who is Mama Agbo exactly?</span>
+            <span class="faq-icon">+</span>
+          </button>
+          <div class="faq-a">
+            <div class="faq-a-inner">
+              Mama Agbo has been making this since before you were born. She
+              does not have a last name we are aware of. She does not have a
+              phone. She has never been wrong about anything. That is all the
+              information available.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="cta-band reveal">
+      <div>
+        <h2 class="cta-title">Ready to drink<br /><em>something real?</em></h2>
+        <p class="cta-sub">
+          First bundle includes a free consultation with Mama Agbo. She will
+          tell you what you need.
+        </p>
+      </div>
+      <button class="btn-dark" onclick="addToOrder('Starter Bundle')">
+        Order Your Bundle →
+      </button>
+    </div>
+
+    <section class="hitme">
+      <div class="hitme-inner reveal">
+        <div class="hitme-ornament">✦ ✦ ✦</div>
+        <h2 class="hitme-heading">
+          Need one of this?
+          <em>Hit me up.</em>
+        </h2>
+        <p class="hitme-sub">
+          Mama Agbo doesn't advertise on social media.<br />
+          But she does reply to emails. Eventually.
+        </p>
+        <button class="hitme-btn" id="hitme-btn" onclick="revealContact(this)">
+          Don't be shy →
+        </button>
+        <div class="hitme-revealed" id="hitme-contact"></div>
+        <p class="hitme-note">Click to reveal contact · All enquiries welcome</p>
+      </div>
+    </section>
+
+    <footer>
+      <div class="footer-logo">Agbo<em>Express</em></div>
+      <div class="footer-text">
+        Same-day delivery across Lagos Island & Mainland<br />WhatsApp:
+        0800-AGBO-NOW · admin@agboexpress.ng
+      </div>
+      <div class="footer-stamp">Since 1987</div>
+    </footer>
+
+    <div class="disclaimer">
+      * AgboExpress is a fictional business. No medical claims are made. Do not
+      stop your actual medication. Your ancestors also saw doctors when
+      available.
+    </div>
+
+    <script>
+      // Toast notification
+      let toastTimer;
+      function addToOrder(name) {
+        const toast = document.getElementById("toast");
+        const messages = [
+          `${name} added. Mama Agbo approves.`,
+          `${name} — wise choice. Delivery incoming.`,
+          `${name} is on its way. Brace yourself.`,
+          `Added: ${name}. Your ancestors are nodding.`,
+        ];
+        toast.textContent =
+          messages[Math.floor(Math.random() * messages.length)];
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(() => toast.classList.remove("show"), 3200);
+      }
+
+      // Contact reveal (email obfuscated from scrapers)
+      function revealContact(btn) {
+        const p = ['teju', '.mod', 'ola', '@', 'gma', 'il.com'];
+        const email = p.join('');
+        const box = document.getElementById('hitme-contact');
+        box.textContent = email;
+        box.classList.add('show');
+        btn.textContent = 'Copied to clipboard ✓';
+        btn.disabled = true;
+        navigator.clipboard.writeText(email).catch(() => {});
+        setTimeout(() => {
+          btn.textContent = "Don't be shy →";
+          btn.disabled = false;
+          box.classList.remove('show');
+          setTimeout(() => { box.textContent = ''; }, 360);
+        }, 5000);
+      }
+
+      // FAQ accordion
+      function toggleFaq(btn) {
+        const item = btn.closest(".faq-item");
+        const answer = item.querySelector(".faq-a");
+        const isOpen = item.classList.contains("open");
+        document.querySelectorAll(".faq-item").forEach((i) => {
+          i.classList.remove("open");
+          i.querySelector(".faq-a").style.maxHeight = "0";
+        });
+        if (!isOpen) {
+          item.classList.add("open");
+          answer.style.maxHeight = answer.scrollHeight + "px";
+        }
+      }
+
+      // Scroll reveal
+      const observer = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              e.target.classList.add("visible");
+              observer.unobserve(e.target);
+            }
+          });
+        },
+        { threshold: 0.1 },
+      );
+      document
+        .querySelectorAll(".reveal")
+        .forEach((el) => observer.observe(el));
+    </script>
+  </body>
+</html>
